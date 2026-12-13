@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جيبي مخروم</title>
+<meta name="theme-color" content="#0f1b33"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0f1b33;color:#f8fafc;font:16px/1.6 Tahoma,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px 16px 96px}.gate{text-align:center;padding-top:32px}.gate img,.hero img{border-radius:24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;color:#fbbf24;font-weight:700}header button{width:auto}
+input,select,button{font:inherit;width:100%;min-height:48px;margin:4px 0;padding:8px 12px;border-radius:10px;border:1px solid #3b4a6b;background:#1a2a4a;color:inherit}
+button{background:#fbbf24;color:#1b1300;border:0;font-weight:700;cursor:pointer}.alt{background:#fb923c}.danger{background:#f87171}label{display:block;text-align:start}.row input{width:auto;min-height:0}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:#0a1326;z-index:2;padding-bottom:env(safe-area-inset-bottom)}nav button{background:none;color:#cbd5e1;font-size:18px;padding:4px 0;margin:0}nav span{display:block;font-size:11px}nav [aria-current]{color:#fbbf24}
+.hero{display:flex;gap:16px;align-items:center;padding:16px;background:#1a2a4a;border-inline-start:6px solid #fbbf24;border-radius:16px}.hero strong{display:block;font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.card{background:#1a2a4a;border-radius:12px;padding:12px}.card strong{display:block}.ask{border:2px solid #fbbf24}
+.income{color:#4ade80}.expense{color:#f87171}.bar{display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;font-size:13px}.bar i{height:10px;background:#263659;border-radius:5px}.bar b{display:block;height:100%;border-radius:5px}em{font-style:normal}
+.pie{width:160px;height:160px;border-radius:50%;margin:12px auto;mask:radial-gradient(#0000 45%,#000 46%)}
+.item{display:flex;justify-content:space-between;text-align:start;background:#1a2a4a;color:inherit}small{display:block;color:#aab6cf}
+.cat{display:flex;flex-wrap:wrap;gap:4px}.cat input,.cat button,.cat select{width:auto;flex:1}.cat [name=icon],.cat [type=color]{flex:0 0 56px}
+#toast:not(:empty){position:fixed;bottom:80px;inset-inline:16px;background:#fff;color:#0f1b33;padding:12px;border-radius:10px;z-index:3}
+@media(min-width:900px){nav{inset-block:0;inset-inline:0 auto;width:180px;flex-direction:column}body{padding-inline-start:180px}}
+</style></head><body><div id="app"><p style="text-align:center">بندوّر على الفلوس…</p></div><div id="toast" role="status"></div><script type="module" src="app.js"></script></body></html>
