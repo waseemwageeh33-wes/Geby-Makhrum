@@ -50,3 +50,14 @@ export function valid(s){
    &&s.cats.every(c=>/^[\w-]+$/.test(c.id)&&/^#[0-9a-f]{6}$/i.test(c.color))
    &&new Set(s.tx.filter(t=>t.period).map(t=>t.period)).size===s.tx.filter(t=>t.period).length;
 }
+export const inRange=(t,a,b)=>{const d=day(new Date(t.ts));return(!a||d>=a)&&(!b||d<=b)};
+export function shares(cats){const sum=Object.values(cats).reduce((x,y)=>x+y,0);return Object.entries(cats).filter(e=>e[1]>0).sort((x,y)=>y[1]-x[1]).map(([id,v])=>[id,v,v/sum*100])}
+export function buckets(tx,from,to){
+  const p=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},a=p(from),b=p(to),n=Math.round((b-a)/864e5)+1,unit=n<=31?'day':n<=182?'week':'month',rows=[];
+  for(let s=a;s<=b;){const next=unit==='month'?new Date(s.getFullYear(),s.getMonth()+1,1):new Date(s.getFullYear(),s.getMonth(),s.getDate()+(unit==='day'?1:7));
+    const last=new Date(next.getFullYear(),next.getMonth(),next.getDate()-1),f=day(s),t=day(last<b?last:b),r=totals(tx,f,t);rows.push({from:f,to:t,income:r.income,expense:r.expense});s=next}
+  return{unit,rows};
+}
+/* salary belongs to its salary month; everything else to its date */
+export const monthRecords=(s,m)=>s.tx.filter(t=>(t.period||ym(new Date(t.ts)))===m);
+export function resetMonth(s,m){if(!/^\d{4}-\d\d$/.test(m))throw new Error('اختار شهر صحيح');const gone=new Set(monthRecords(s,m));s.tx=s.tx.filter(t=>!gone.has(t));return gone.size}

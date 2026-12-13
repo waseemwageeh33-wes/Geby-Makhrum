@@ -11,11 +11,20 @@ nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:#0a1326;z-ind
 .hero{display:flex;gap:16px;align-items:center;padding:16px;background:#1a2a4a;border-inline-start:6px solid #fbbf24;border-radius:16px}.hero strong{display:block;font-size:30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.card{background:#1a2a4a;border-radius:12px;padding:12px}.card strong{display:block}.ask{border:2px solid #fbbf24}
 .income{color:#4ade80}.expense{color:#f87171}.bar{display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;font-size:13px}.bar i{height:10px;background:#263659;border-radius:5px}.bar b{display:block;height:100%;border-radius:5px}em{font-style:normal}
-.pie{width:160px;height:160px;border-radius:50%;margin:12px auto;mask:radial-gradient(#0000 45%,#000 46%)}
+.pie{width:160px;height:160px;border-radius:50%;margin:12px auto}
 .item{display:flex;justify-content:space-between;text-align:start;background:#1a2a4a;color:inherit}small{display:block;color:#aab6cf}
 .cat{display:flex;flex-wrap:wrap;gap:4px}.cat input,.cat button,.cat select{width:auto;flex:1}.cat [name=icon],.cat [type=color]{flex:0 0 56px}
 #toast:not(:empty){position:fixed;bottom:80px;inset-inline:16px;background:#fff;color:#0f1b33;padding:12px;border-radius:10px;z-index:3}
 @media(min-width:900px){nav{inset-block:0;inset-inline:0 auto;width:180px;flex-direction:column}body{padding-inline-start:180px}}
 .gate{max-width:440px}.gate h1{color:#fbbf24;margin:8px 0 0}.gate>p{color:#fb923c;margin:4px 0 16px}.gate>img{width:128px;height:128px;border:3px solid #fbbf24}
 .gate form{background:#1a2a4a;border-radius:16px;padding:16px;text-align:start}.gate form input{background:#0f1b33}.gate input:focus-visible{outline:2px solid #fbbf24}.gate form p{color:#aab6cf;font-size:13px}.gate .row{display:flex;gap:8px;align-items:center;margin:8px 0}.gate .row input{accent-color:#fbbf24;width:22px;height:22px}.gate button{margin-top:12px}
+header{font-size:21px}header button{background:#1a2a4a;border:1px solid #fbbf24;min-height:42px}
+h2{font-size:17px;margin:0 0 8px}section,form.card,.card{margin:10px 0}section{background:#14223f;border-radius:14px;padding:12px}.hero{padding:12px}.hero strong{font-size:28px;color:#fbbf24}
+.status b{color:#fb923c;margin-inline-start:6px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid3 .card{padding:8px;margin:4px 0;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}input[type=date],input[type=month]{direction:ltr;min-width:0}
+.share{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:14px;margin:8px 0}.share i{grid-column:1/-1;height:7px;background:#263659;border-radius:4px}.share b{display:block;height:100%;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;margin-inline-end:4px}
+svg{width:100%;height:auto}svg text{fill:#cbd5e1;font-size:9px}.empty{color:#aab6cf;text-align:center}.error{color:#fca5a5}
+.cat .mini{flex:0 0 44px;min-height:38px;background:none;color:#f87171;border:1px solid #7f3b4a}.nav-card{display:flex;justify-content:space-between;background:#1a2a4a;color:#fff;border-inline-start:4px solid #fb923c}
+.nav-card.danger{background:#3a1c2a;border-color:#f87171;margin-top:24px}.danger-box{border:1px solid #f87171}.ghost,.back{background:none;color:#fbbf24;border:1px solid #3b4a6b}.back{width:auto;min-height:40px}button:disabled{opacity:.5}
 </style></head><body><div id="app"><p style="text-align:center">بندوّر على الفلوس…</p></div><div id="toast" role="status"></div><script type="module" src="app.js"></script></body></html>
