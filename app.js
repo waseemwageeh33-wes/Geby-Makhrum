@@ -21,12 +21,12 @@ const toast=m=>{$('#toast').textContent=m;setTimeout(()=>$('#toast').textContent
 async function lock(){S=key=edit=null;F={};R={p:'month'};later=false;view='home';clearTimeout(idle);gate()}
 async function gate(){
   const has=await read();
-  app.innerHTML=`<main class="gate"><img src="icons/icon-192.png" alt="محفظة جيبي مخروم" width="120"><h1>جيبي مخروم</h1><p>فلوسييي فيين؟!</p>
+  app.innerHTML=`<main class="gate"><img src="icon-192.png" alt="محفظة جيبي مخروم" width="120"><h1>جيبي مخروم</h1><p>فلوسييي فيين؟!</p>
   <form data-f="${has?'unlock':'setup'}">${has?field('الرقم السري','pin',pinA)+'<button>افتح</button>':
    field('رصيدك دلوقتي','opening','inputmode="decimal" required')+field('المرتب الشهري','salary','inputmode="decimal" required')+field('يوم القبض','day','type="number" min="1" max="31" value="1" required')+field('العملة','cur','value="ج.م" required')
    +'<label class="row"><input type="checkbox" name="got"> قبضت مرتب الشهر ده وداخل في الرصيد</label>'+field('رقم سري (6 أرقام)','pin',pinA)+field('أكد الرقم السري','pin2',pinA)
    +'<p>لو نسيت الرقم السري مفيش استرجاع، فاعمل نسخة احتياطية.</p><button>ابدأ</button>'}</form>
-  ${has?'':'<label>عندك نسخة احتياطية؟<input type="file" id="file"></label><p>اعمل الإعداد الأول وبعدين استرجعها من الإعدادات.</p>'}</main>`;
+  ${has?'':'<p>عندك نسخة احتياطية؟ اعمل الإعداد الأول وبعدين استرجعها من الإعدادات.</p>'}</main>`;
 }
 function seed(){
   const e=['أكل وشرب🍔','مواصلات🚌','مشتريات🛒','ترفيه وخروجات🎮','موبايل وإنترنت📱','صحة وأدوية💊','تعليم📚','اشتراكات🔁','مساعدة وأهل🤝','مصاريف شخصية🧴','أخرى📦'],i=['شغل إضافي💼','فريلانس💻','هدايا🎁','استرداد↩','دخل آخر➕'];
@@ -60,7 +60,7 @@ function stats(){
 }
 const V={
 home(){const due=C.pending(S,new Date()),now=C.ym(new Date()),w=R;R={p:'week'};const [a,b]=range(),wk=C.totals(S.tx,a,b);R=w;
-  return`<div class="hero"><img src="icons/icon-192.png" alt="" width="72"><div><small>رصيدك الحالي</small><strong>${fmt(C.balance(S))}</strong></div></div>
+  return`<div class="hero"><img src="icon-192.png" alt="" width="72"><div><small>رصيدك الحالي</small><strong>${fmt(C.balance(S))}</strong></div></div>
   ${due.length&&!later?`<div class="card ask"><h2>قبضت يا باشا؟ 💰</h2><p>مرتب ${due[0]}: ${fmt(S.salary)}</p><button data-a="got" data-id="${due[0]}">آه، قبضت</button><button class="alt" data-a="later">لسه مقبضتش</button></div>`:''}
   <p>المرتب الثابت: ${fmt(S.salary)} (${due.length?'مستني القبض':S.tx.some(t=>t.period===now)||S.skip.includes(now)?'اتقبض':'ميعاده لسه'})<br>مصاريف الأسبوع: ${fmt(wk.expense)}</p>
   ${stats()}<h2>آخر العمليات</h2>${sorted(S.tx).slice(0,5).map(item).join('')||'<p>مفيش عمليات لسه.</p>'}`},
